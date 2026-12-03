@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="es-SV">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jalón | Viajes compartidos entre ciudades en El Salvador</title>
+  <meta name="description" content="Compartí el viaje y dividí el gasto. San Salvador a Santa Ana desde $3, a Sonsonate, San Miguel, La Libertad y el aeropuerto. Conductores verificados, opción solo mujeres y Jalón Diario para ir al trabajo." />
+  <meta name="theme-color" content="#5B3CF5" />
+  <meta property="og:title" content="Jalón | ¿Me das jalón?" />
+  <meta property="og:description" content="Viajes compartidos entre ciudades de El Salvador. San Salvador ↔ Santa Ana desde $3." />
+  <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/landing.css" />
+</head>
+<body>
+
+  <div class="promo"><span class="pill">Piloto 2027</span> Arrancamos en El Salvador</div>
+
+  <header class="nav" id="top">
+    <div class="container nav__inner">
+      <a href="#top" class="brand" aria-label="Jalón, inicio"><img src="assets/logo.svg" alt="Jalón" width="120" height="32" /></a>
+      <nav class="nav__links" aria-label="Principal">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#rutas">Rutas y precios</a>
+        <a href="#diario">Jalón Diario</a>
+        <a href="#conductores">Conductores</a>
+        <a href="#seguridad">Seguridad</a>
+        <a href="#faq">Preguntas</a>
+      </nav>
+      <a href="#lista" class="btn btn--primary btn--sm">Unirme</a>
+      <button class="nav__toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">Carpooling entre ciudades · El Salvador</p>
+          <h1>¿Me das <span class="hl">jalón?</span></h1>
+          <p class="lead">Viajá de San Salvador a Santa Ana, Sonsonate, la playa o el aeropuerto con alguien que ya va para allá. Pagás tu parte de la gasolina, <strong>no un taxi completo</strong>.</p>
+
+          <form class="search" id="heroSearch">
+            <label><span>Saliendo de</span><select name="from" id="sFrom"></select></label>
+            <button type="button" class="search__swap" id="sSwap" aria-label="Intercambiar">⇄</button>
+            <label><span>Yendo a</span><select name="to" id="sTo"></select></label>
+            <label><span>Cuándo</span><input type="date" name="date" id="sDate" /></label>
+            <button class="btn btn--accent" type="submit">Buscar</button>
+          </form>
+          <p class="search__hint" id="sHint" aria-live="polite"></p>
+
+          <ul class="hero__bullets">
+            <li>✔︎ Conductores con DUI y licencia verificados</li>
+            <li>✔︎ Pagá con tarjeta o transferencia</li>
+            <li>✔︎ Opción solo mujeres</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="phone">
+            <div class="phone__bar"><span class="logo-txt">jal<span>ó</span>n</span></div>
+            <div class="phone__day">Mañana · jue 3 dic</div>
+            <div class="mini-ride"><div><strong>5:45 a. m.</strong><small>Metrocentro Santa Ana</small><strong>7:00 a. m.</strong><small>Zona Rosa, SS</small></div><div class="mini-ride__p">$3.00</div><div class="mini-ride__d"><i style="background:#5B3CF5">CM</i> Carlos M. <b>★ 4.9</b> <em>⚡🔁</em></div></div>
+            <div class="mini-ride"><div><strong>6:15 a. m.</strong><small>UES Occidente</small><strong>7:30 a. m.</strong><small>Metrocentro SS</small></div><div class="mini-ride__p">$2.75</div><div class="mini-ride__d"><i style="background:#E0306E">AR</i> Andrea R. <b>★ 5.0</b> <em>👩⚡</em></div></div>
+            <div class="mini-ride is-full"><div><strong>6:30 a. m.</strong><small>Catedral de Santa Ana</small><strong>7:45 a. m.</strong><small>Galerías Escalón</small></div><div class="mini-ride__p">Lleno</div></div>
+          </div>
+          <div class="float-card float-card--a">💬 <strong>WhatsApp</strong><br>"Salgo mañana 6am de Santa Ana, 3 cupos" → <em>publicado ✨</em></div>
+          <div class="float-card float-card--b">💸 Ahorrás <strong>$30+</strong> vs. Uber</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARATIVA -->
+    <section class="strip">
+      <div class="container strip__grid">
+        <div><strong>$3</strong><span>San Salvador → Santa Ana</span></div>
+        <div><strong>$1.75</strong><span>San Salvador → El Tunco</span></div>
+        <div><strong>$2</strong><span>San Salvador → Aeropuerto</span></div>
+        <div><strong>$6.25</strong><span>San Salvador → San Miguel</span></div>
+      </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <p class="eyebrow center">Cómo funciona</p>
+        <h2 class="center">Tan fácil como pedir jalón a un amigo</h2>
+        <div class="segment" role="tablist">
+          <button class="segment__btn is-active" data-how="pax" role="tab">Voy de pasajero</button>
+          <button class="segment__btn" data-how="drv" role="tab">Tengo carro</button>
+        </div>
+        <div class="steps" data-panel="pax">
+          <div class="step"><span class="step__n">1</span><h3>Buscá tu ruta</h3><p>Elegí ciudad, día y cuántos van. Ves la hora, el punto de encuentro, el precio y las reseñas del conductor.</p></div>
+          <div class="step"><span class="step__n">2</span><h3>Reservá tu asiento</h3><p>Con reserva instantánea quedás confirmado al momento. Pagás en la app con tarjeta o transferencia: nada de efectivo.</p></div>
+          <div class="step"><span class="step__n">3</span><h3>Viajá y calificá</h3><p>Te esperan en un lugar público y conocido. Compartí el viaje en vivo con tu familia y al llegar dejá tu reseña.</p></div>
+        </div>
+        <div class="steps" data-panel="drv" hidden>
+          <div class="step"><span class="step__n">1</span><h3>Publicá y poné tu precio</h3><p>Llenás el formulario o mandás un WhatsApp: <em>"Salgo mañana 6am de Santa Ana, 3 cupos, $3"</em>. Vos decidís cuánto cobrar por asiento y te sugerimos un precio justo.</p></div>
+          <div class="step"><span class="step__n">2</span><h3>Aceptá pasajeros</h3><p>Todos están verificados. Ves sus reseñas y decidís si la reserva es automática o con tu aprobación.</p></div>
+          <div class="step"><span class="step__n">3</span><h3>Cubrí tu gasolina</h3><p>Recibís el 100 % del precio que publicaste. Se deposita cada lunes en tu cuenta.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RUTAS -->
+    <section class="section section--soft" id="rutas">
+      <div class="container">
+        <p class="eyebrow center">Rutas del piloto</p>
+        <h2 class="center">Mucho más barato que un Uber, casi igual de cómodo</h2>
+        <p class="center muted sub">El precio de cada asiento lo pone el conductor. Nosotros le sugerimos uno justo según la distancia, y hay un tope para que nadie haga negocio: solo se comparte el gasto.</p>
+        <div class="table-wrap">
+          <table class="routes">
+            <thead><tr><th>Ruta</th><th>Distancia</th><th>Jalón, desde</th><th>Bus</th><th>Uber / taxi</th><th></th></tr></thead>
+            <tbody id="routesBody"></tbody>
+          </table>
+        </div>
+        <p class="xsmall muted center">"Desde" es el precio sugerido por asiento; cada conductor puede publicar más barato o un poco más caro. A eso se suma una tarifa de servicio de $0.40–0.75. Los precios de bus y Uber son aproximados.</p>
+      </div>
+    </section>
+
+    <!-- DIARIO -->
+    <section class="section" id="diario">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">Nuevo · Jalón Diario</p>
+          <h2>Tu mismo jalón al trabajo, de lunes a viernes</h2>
+          <p class="lead">Muchos conductores hacen la misma ruta todos los días para ir a trabajar. Encontrá al que sale de tu ciudad y llega cerca de tu oficina, y reservá los días que necesités.</p>
+          <ul class="checks">
+            <li><strong>Mismo conductor, misma hora:</strong> ida temprano y regreso por la tarde, de lunes a viernes.</li>
+            <li><strong>Reservás viaje por viaje:</strong> sin planes ni mensualidades. Si un día no vas, simplemente no reservás.</li>
+            <li><strong>Directo a tu trabajo:</strong> Zona Rosa, WTC / Torre Futura, Centro de Gobierno, Merliot, la Zona Franca San Bartolo y la UCA.</li>
+            <li><strong>¿Sos conductor?</strong> Publicás tu ruta una vez (días, hora de ida y de regreso) y queda lista para las próximas semanas.</li>
+          </ul>
+          <a class="btn btn--primary" href="../frontend/index.html#/diario">Ver rutas diarias</a>
+        </div>
+        <div class="daily-card">
+          <div class="daily-card__head">🔁 Santa Ana → Zona Rosa</div>
+          <div class="dow"><span class="on">L</span><span class="on">M</span><span class="on">M</span><span class="on">J</span><span class="on">V</span><span>S</span><span>D</span></div>
+          <div class="daily-card__row"><span>Ida</span><strong>5:45 a. m.</strong></div>
+          <div class="daily-card__row"><span>Regreso</span><strong>5:30 p. m.</strong></div>
+          <div class="daily-card__row"><span>Por viaje, desde</span><strong>$3.00</strong></div>
+          <div class="daily-card__row muted"><span>Mismo trayecto en Uber</span><s>~$35</s></div>
+          <div class="daily-card__foot">Reservás solo los días que vas 📅</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONDUCTORES -->
+    <section class="section section--blue" id="conductores">
+      <div class="container split">
+        <div>
+          <p class="eyebrow eyebrow--light">Para conductores</p>
+          <h2>¿Ya vas para allá? Que la gasolina te salga casi gratis</h2>
+          <p class="lead">Publicá los asientos vacíos del viaje que ya ibas a hacer. No tenés que desviarte ni sacar permisos de transporte, porque no es un trabajo: es compartir gastos.</p>
+          <ul class="checks checks--light">
+            <li><strong>Vos ponés el precio por asiento.</strong> Te sugerimos uno según la distancia, y recibís el 100 %.</li>
+            <li>Elegís quién se sube y podés publicar viajes solo para mujeres.</li>
+            <li>Publicás desde WhatsApp sin abrir la app.</li>
+          </ul>
+        </div>
+        <form class="calc" id="calc">
+          <h3>Calculá cuánto recuperás</h3>
+          <label>Tu ruta<select id="cRoute"></select></label>
+          <label>Asientos que ofrecés <output id="cSeatsOut">3</output><input type="range" id="cSeats" min="1" max="4" value="3" /></label>
+          <label>Viajes por semana (ida o vuelta) <output id="cTripsOut">10</output><input type="range" id="cTrips" min="1" max="14" value="10" /></label>
+          <div class="calc__out">
+            <div><span>Recuperás al mes</span><strong id="cMonth">$0</strong></div>
+            <div><span>Tu gasolina al mes</span><strong id="cGas">$0</strong></div>
+          </div>
+          <p class="calc__note" id="cNote"></p>
+          <a class="btn btn--accent btn--block" href="../frontend/index.html#/publicar">Publicar mi viaje</a>
+        </form>
+      </div>
+    </section>
+
+    <!-- SEGURIDAD -->
+    <section class="section" id="seguridad">
+      <div class="container">
+        <p class="eyebrow center">Seguridad</p>
+        <h2 class="center">Sabés con quién vas, siempre</h2>
+        <div class="features">
+          <div class="feature"><span>🪪</span><h3>Identidad verificada</h3><p>Revisamos el DUI y la licencia de cada conductor y comparamos su selfie. Lo hace una IA en minutos y una persona revisa los casos dudosos.</p></div>
+          <div class="feature"><span>👩</span><h3>Solo mujeres</h3><p>Las conductoras pueden publicar viajes solo para mujeres, y en la búsqueda podés filtrar por ellos.</p></div>
+          <div class="feature"><span>📡</span><h3>Viaje en vivo</h3><p>Mandale a tu familia un enlace para seguir el viaje. Durante el trayecto tenés un botón de emergencia al 911.</p></div>
+          <div class="feature"><span>⭐</span><h3>Reseñas reales</h3><p>Solo puede dejar reseña quien viajó. Pasajeros y conductores se califican mutuamente.</p></div>
+          <div class="feature"><span>📍</span><h3>Puntos públicos</h3><p>Los encuentros son en lugares conocidos: Metrocentro, Galerías, la UES o parques centrales.</p></div>
+          <div class="feature"><span>🛡️</span><h3>Chat protegido</h3><p>Hasta que la reserva esté confirmada, el chat oculta teléfonos y enlaces. Así el pago queda dentro de la app y tus datos no se comparten.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHATSAPP IA -->
+    <section class="section section--soft">
+      <div class="container split split--center">
+        <div class="wa">
+          <div class="wa__head">🟢 Jalón · asistente</div>
+          <div class="wa__msg wa__msg--me">Salgo mañana 6am de Santa Ana a San Salvador, 3 cupos, llego a Metrocentro</div>
+          <div class="wa__msg">¡Listo! 🚗 Te armé el viaje:<br><strong>Santa Ana → San Salvador</strong><br>Jue 3 dic · 6:00 a. m.<br>📍 Metrocentro Santa Ana → Metrocentro SS<br>💺 3 asientos · <strong>$3.00</strong> c/u (sugerido)<br><br>¿Lo publico? Responde <strong>SÍ</strong> o cambiá lo que querás.</div>
+          <div class="wa__msg wa__msg--me">Sí 👍</div>
+          <div class="wa__msg">✅ Publicado. Te aviso apenas alguien reserve.</div>
+        </div>
+        <div>
+          <p class="eyebrow">Hecho para WhatsApp</p>
+          <h2>Publicá, reservá y pedí ayuda por WhatsApp</h2>
+          <p class="lead">Nuestro asistente con IA entiende cómo hablamos. Publica tu viaje, te avisa cuando aparece un jalón en tu ruta, cambia o cancela reservas y responde dudas a cualquier hora.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section--soft" id="faq">
+      <div class="container narrow">
+        <h2 class="center">Preguntas frecuentes</h2>
+        <details><summary>¿Es como Uber?</summary><p>No. En Jalón no hay choferes profesionales: son personas que ya iban a hacer ese viaje entre ciudades y comparten los asientos vacíos. Por eso cuesta tan poco, y por eso los viajes tienen hora fija y se publican con anticipación.</p></details>
+        <details><summary>¿Cuánto cuesta?</summary><p>El conductor pone el precio, con un tope por kilómetro. Por ejemplo, San Salvador → Santa Ana sale a unos $3 por asiento. Aparte se suma una tarifa de servicio pequeña (alrededor de $0.50), que paga la verificación, el soporte y la plataforma.</p></details>
+        <details><summary>¿Cómo pago?</summary><p>Todo se paga en la app al reservar: con tarjeta de débito o crédito, o con transferencia bancaria (Transfer365). No se acepta efectivo, así cada pago queda registrado y protegido. Al conductor le llega su dinero después del viaje.</p></details>
+        <details><summary>¿Y si cancelo?</summary><p>Hasta 24 h antes se te devuelve completo lo que pagaste por el asiento. Si faltan menos de 24 h, se te devuelve la mitad y la otra mitad es para el conductor, que ya contaba con vos. Si cancela el conductor, se te devuelve todo.</p></details>
+        <details><summary>¿Puedo ganar dinero manejando?</summary><p>No. Jalón sirve para compartir gastos, no para trabajar de chofer. El precio tope está pensado para cubrir gasolina y desgaste, y si alguien publica demasiados viajes, nuestro sistema lo detecta.</p></details>
+        <details><summary>¿Qué es Jalón Diario?</summary><p>Son conductores que hacen la misma ruta varios días por semana, por ejemplo Santa Ana → Zona Rosa a las 5:45 a. m. Vos reservás y pagás cada viaje por separado, solo los días que vas. Para el conductor es más fácil: publica sus días y horarios una vez y quedan listos los viajes de las próximas semanas.</p></details>
+        <details><summary>¿Jalón es responsable del viaje?</summary><p>Jalón es una plataforma tecnológica que conecta a personas que comparten los gastos de un viaje (carpooling). No somos una empresa de transporte y los conductores no trabajan para nosotros. El viaje es un acuerdo entre el conductor y los pasajeros, así que Jalón no se hace responsable del trato entre ellos ni de accidentes, incidentes de tránsito, retrasos u objetos perdidos. Cada conductor responde por su vehículo, su licencia y su seguro vigentes. Lo que sí hacemos es verificar identidades, moderar el chat y atender reportes para que la comunidad sea segura.</p></details>
+        <details><summary>¿Van a llegar a Guatemala y Honduras?</summary><p>Sí, ese es el plan. Arrancamos en El Salvador, y las primeras rutas internacionales serían San Salvador ↔ Ciudad de Guatemala y San Salvador ↔ Tegucigalpa.</p></details>
+      </div>
+    </section>
+
+    <!-- LISTA DE ESPERA -->
+    <section class="section section--blue" id="lista">
+      <div class="container narrow center">
+        <h2>Sé de los primeros en dar (y pedir) jalón</h2>
+        <p class="lead">Arrancamos con el corredor San Salvador ↔ Santa Ana ↔ Sonsonate. Dejanos tu WhatsApp y te avisamos el día del lanzamiento.</p>
+        <form class="waitlist" id="waitlist">
+          <input name="name" placeholder="Tu nombre" required autocomplete="name" />
+          <input name="phone" placeholder="WhatsApp (7XXX-XXXX)" required inputmode="tel" pattern="[267][0-9]{3}-?[0-9]{4}" title="Número de El Salvador, 8 dígitos" />
+          <select name="city" required>
+            <option value="" disabled selected>¿Dónde vivís?</option>
+            <option>San Salvador</option><option>Santa Tecla / Antiguo Cuscatlán</option><option>Santa Ana</option><option>Sonsonate</option><option>La Libertad</option><option>San Miguel</option><option>Otra</option>
+          </select>
+          <select name="role" required>
+            <option value="" disabled selected>Me interesa como…</option>
+            <option value="pasajero">Pasajero</option><option value="conductor">Conductor</option><option value="ambos">Ambos</option><option value="empresa">Empresa</option>
+          </select>
+          <button class="btn btn--accent" type="submit">Unirme a la lista</button>
+        </form>
+        <p class="waitlist__msg" id="wlMsg" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div><img src="assets/logo.svg" alt="Jalón" width="110" height="30" /><p class="muted small">Viajes compartidos entre ciudades.<br>Hecho en El Salvador 🇸🇻 · Pronto en Centroamérica.</p></div>
+      <div><strong>Producto</strong><a href="../frontend/index.html#/buscar">Buscar viaje</a><a href="../frontend/index.html#/publicar">Publicar viaje</a><a href="#diario">Jalón Diario</a></div>
+      <div><strong>Jalón</strong><a href="#seguridad">Seguridad</a><a href="#faq">Preguntas</a></div>
+      <div><strong>Legal</strong><a href="#">Términos</a><a href="#">Privacidad</a><a href="#">Política de cancelación</a></div>
+    </div>
+    <p class="container xsmall muted legal">Aviso: Jalón es un intermediario tecnológico que fomenta el carpooling entre personas. No presta servicios de transporte ni emplea a los conductores, y no se hace responsable del trato entre conductores y pasajeros ni de accidentes o incidentes de tránsito ocurridos durante los viajes.</p>
+    <p class="container xsmall muted">© 2026 Jalón. Prototipo: rutas, precios y perfiles son ilustrativos.</p>
+  </footer>
+
+  <script src="js/landing.js"></script>
+</body>
+</html>

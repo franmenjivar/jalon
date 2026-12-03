@@ -1,0 +1,47 @@
+# Variables de entorno y secretos: nunca se suben
+.env
+.env.*
+*.env
+!.env.example
+!.env.sample
+
+# Llaves y certificados
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+
+# Dependencias y builds (para cuando se porte a Next.js / backend)
+node_modules/
+.next/
+out/
+dist/
+build/
+.vercel/
+.turbo/
+coverage/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# Claude Code: configuración local
+.claude/settings.local.json
