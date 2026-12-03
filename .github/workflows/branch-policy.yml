@@ -1,0 +1,44 @@
+# Valida que cada PR venga de la rama permitida (ver BRANCHING.md).
+# GitHub no permite restringir la rama de origen de un PR; este check
+# es obligatorio en los rulesets de main, staging y dev.
+name: Política de ramas
+
+on:
+  pull_request:
+    branches: [main, staging, dev]
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  branch-policy:
+    name: branch-policy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validar rama de origen
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          set -euo pipefail
+          echo "PR: ${HEAD_REF} → ${BASE_REF}"
+          task='^(feature|fix|chore|docs|refactor|test)/[a-z0-9][a-z0-9._-]*$'
+          hotfix='^hotfix/[a-z0-9][a-z0-9._-]*$'
+          ok=0
+          case "${BASE_REF}" in
+            main)
+              [[ "${HEAD_REF}" == "staging" || "${HEAD_REF}" =~ $hotfix ]] && ok=1
+              allowed="staging o hotfix/*" ;;
+            staging)
+              [[ "${HEAD_REF}" == "dev" || "${HEAD_REF}" == "main" ]] && ok=1
+              allowed="dev (o main para sincronizar un hotfix)" ;;
+            dev)
+              [[ "${HEAD_REF}" =~ $task || "${HEAD_REF}" == "main" ]] && ok=1
+              allowed="feature/*, fix/*, chore/*, docs/*, refactor/*, test/* (o main para sincronizar)" ;;
+          esac
+          if [[ $ok -ne 1 ]]; then
+            echo "::error title=Rama no permitida::No se puede abrir un PR de '${HEAD_REF}' hacia '${BASE_REF}'. Hacia ${BASE_REF} solo se aceptan: ${allowed}. Ver BRANCHING.md."
+            exit 1
+          fi
+          echo "✅ '${HEAD_REF}' → '${BASE_REF}' está permitido."
